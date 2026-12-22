@@ -84,13 +84,18 @@ pluginManager.withPlugin('java') {
 pluginManager.withPlugin('groovy') {
     pluginManager.apply 'codenarc'
     codenarc {
-        configFile = file("$rootDir/.codenarc.groovy")
+        config = resources.text.fromString('''
+            ruleset {
+                ruleset('rulesets/groovy/joke-strict.groovy')
+            }
+        ''')
         maxPriority1Violations = 0
         maxPriority2Violations = 0
         maxPriority3Violations = 0
     }
     dependencies {
-        codenarc 'org.codenarc:CodeNarc:3.7.0-groovy-4.0'
+        codenarc 'org.codenarc:CodeNarc:4.0.0'
+        codenarc 'io.github.joke.lint:codenarc-rules:1.0.0-20261215.141713-18'
     }
     tasks.withType(CodeNarc).configureEach {
         reports {
@@ -132,7 +137,7 @@ pluginManager.withPlugin('pmd') {
     }
     dependencies {
         pmd 'net.sourceforge.pmd:pmd-dist:7.26.0'
-        pmd 'io.github.joke.pmd:rules:0.1.0-SNAPSHOT'
+        pmd 'io.github.joke.lint:pmd-rules:1.0.0-20261215.141713-18'
     }
 }
 

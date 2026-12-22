@@ -45,6 +45,9 @@ class NullMarkedProcessorCompilationSpec extends Specification {
 
         then:
         assertThat(compilation).succeeded()
+        0 * _
+
+        expect:
         assertThat(compilation).generatedSourceFile('com.example.package-info')
                 .contentsAsUtf8String().isEqualTo(EXPECTED_CONTENT)
     }
@@ -57,6 +60,7 @@ class NullMarkedProcessorCompilationSpec extends Specification {
 
         then:
         assertThat(compilation).succeeded()
+        0 * _
 
         expect:
         generatedPackageInfos(compilation).size() == 1
@@ -68,6 +72,7 @@ class NullMarkedProcessorCompilationSpec extends Specification {
 
         then:
         assertThat(compilation).succeeded()
+        0 * _
 
         expect:
         generatedPackageInfos(compilation).sort() == [
@@ -84,6 +89,7 @@ class NullMarkedProcessorCompilationSpec extends Specification {
 
         then:
         assertThat(compilation).succeeded()
+        0 * _
 
         expect:
         generatedPackageInfos(compilation).empty
@@ -103,6 +109,7 @@ class NullMarkedProcessorCompilationSpec extends Specification {
 
         then:
         assertThat(compilation).succeeded()
+        0 * _
 
         expect:
         generatedPackageInfos(compilation).empty
@@ -114,6 +121,7 @@ class NullMarkedProcessorCompilationSpec extends Specification {
 
         then:
         assertThat(compilation).succeeded()
+        0 * _
 
         expect:
         compilation.generatedFile(StandardLocation.CLASS_OUTPUT, 'com/example/package-info.class').present
@@ -125,6 +133,9 @@ class NullMarkedProcessorCompilationSpec extends Specification {
 
         then:
         assertThat(compilation).succeeded()
+        0 * _
+
+        expect:
         assertThat(compilation).generatedSourceFile('com.example.package-info')
                 .contentsAsUtf8String().isEqualTo(EXPECTED_CONTENT_JDK8)
     }
@@ -141,6 +152,7 @@ class NullMarkedProcessorCompilationSpec extends Specification {
 
         then:
         assertThat(compilation).succeeded()
+        0 * _
 
         expect:
         observer.sawAnnotatedElements
@@ -154,6 +166,7 @@ class NullMarkedProcessorCompilationSpec extends Specification {
 
         then:
         assertThat(compilation).succeeded()
+        0 * _
 
         expect:
         generatedPackageInfos(compilation).sort() == [
@@ -169,6 +182,7 @@ class NullMarkedProcessorCompilationSpec extends Specification {
         then:
         assertThat(compilation).succeeded()
         assertThat(compilation).hadWarningCount(0)
+        0 * _
     }
 
     def 'warns and skips a type in the default package'() {
@@ -180,6 +194,7 @@ class NullMarkedProcessorCompilationSpec extends Specification {
         then:
         assertThat(compilation).succeeded()
         assertThat(compilation).hadWarningContaining('default package cannot be null-marked')
+        0 * _
 
         expect:
         generatedPackageInfos(compilation).empty
@@ -192,6 +207,7 @@ class NullMarkedProcessorCompilationSpec extends Specification {
         then:
         assertThat(compilation).failed()
         assertThat(compilation).hadErrorContaining('Add a compile dependency on org.jspecify:jspecify')
+        0 * _
     }
 
     // The module rule (a @NullMarked module-info suppresses all generation) has no spec here:
