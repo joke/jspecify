@@ -592,22 +592,30 @@ class NullMarkedProcessorSpec extends Specification {
     }
 
     def 'content carries the JDK 9 Generated annotation from source 9 onwards'() {
-        given:
+        when:
+        def content = processor.content('com.example')
+
+        then:
         processingEnv.sourceVersion >> SourceVersion.RELEASE_11
+        0 * _
 
         expect:
-        processor.content('com.example') ==
+        content ==
                 '@javax.annotation.processing.Generated("io.github.joke.jspecify.processor.NullMarkedProcessor")\n' +
                 '@org.jspecify.annotations.NullMarked\n' +
                 'package com.example;\n'
     }
 
     def 'content carries the JDK 8 Generated annotation at source 8'() {
-        given:
+        when:
+        def content = processor.content('com.example')
+
+        then:
         processingEnv.sourceVersion >> SourceVersion.RELEASE_8
+        0 * _
 
         expect:
-        processor.content('com.example') ==
+        content ==
                 '@javax.annotation.Generated("io.github.joke.jspecify.processor.NullMarkedProcessor")\n' +
                 '@org.jspecify.annotations.NullMarked\n' +
                 'package com.example;\n'
